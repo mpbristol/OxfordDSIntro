@@ -1,0 +1,20 @@
+# GPU requirements — use INSTEAD of the base requirements.txt
+# Only install this on machines with an NVIDIA GPU and CUDA 11.8+
+
+# ── Same as requirements.txt but with CUDA-enabled torch ─────────────────────
+typer[all]>=0.9.0
+rich>=13.7.0
+pydantic>=2.5.0
+pyyaml>=6.0.1
+pydub>=0.25.1
+soundfile>=0.12.1
+faster-whisper>=1.0.0
+sumy>=0.11.0
+yake>=0.4.8
+nltk>=3.8.1
+
+# ── PyTorch with CUDA 11.8 ────────────────────────────────────────────────────
+# Install from the PyTorch index to get the CUDA build:
+--index-url https://download.pytorch.org/whl/cu118
+torch>=2.2.0
+torchaudio>=2.2.0

@@ -1,0 +1,60 @@
+# audio-notes configuration
+# All paths are relative to the directory from which you run main.py.
+# Models must be downloaded once with: python main.py download-models
+
+transcription:
+  # Whisper model size: tiny | base | small | medium | large-v2 | large-v3
+  # Larger = better quality, slower, more RAM. "base" is a good starting point.
+  model_size: "base"
+
+  # Path to the local CTranslate2 model directory for this model size.
+  # The download-models command creates this structure automatically.
+  model_path: "./models/whisper/base"
+
+  # Device for inference: "cpu" (default) or "cuda" (requires NVIDIA GPU + CUDA)
+  device: "cpu"
+
+  # Compute type — tradeoff between speed and precision:
+  #   cpu:  "int8" (fast, accurate enough)
+  #   cuda: "float16" (fast on GPU)
+  compute_type: "int8"
+
+  # Language code to force (e.g. "en", "fr", "de").
+  # Leave as null to auto-detect from the audio.
+  language: null
+
+  # Beam search width — higher = slightly better quality, slower.
+  beam_size: 5
+
+  # Use faster-whisper's built-in Silero VAD filter to skip silence.
+  # Strongly recommended; reduces hallucination on quiet sections.
+  vad_filter: true
+
+  # VAD parameters (only used when vad_filter: true)
+  vad_parameters:
+    threshold: 0.5
+    min_speech_duration_ms: 250
+    min_silence_duration_ms: 2000
+
+note_generation:
+  # Optional: path to a local HuggingFace summarization model directory.
+  # If set, this model will be used for executive summary generation.
+  # Example: "./models/summarizer/bart-large-cnn"
+  # If null or path does not exist, extractive NLP fallback is used instead.
+  llm_model_path: null
+
+  # Maximum token length for LLM-generated summaries.
+  max_summary_length: 256
+
+  # Number of sentences to use for extractive fallback summary.
+  extractive_num_sentences: 6
+
+output:
+  # Where to write output files. Relative to cwd or absolute.
+  output_dir: "./output"
+
+  # Which formats to produce for each file.
+  formats:
+    - txt   # raw timestamped transcript
+    - md    # structured notes in Markdown
+    - json  # machine-readable full data

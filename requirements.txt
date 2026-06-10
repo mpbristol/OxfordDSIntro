@@ -1,0 +1,33 @@
+# ── Core runtime ──────────────────────────────────────────────────────────────
+typer[all]>=0.9.0
+rich>=13.7.0
+pydantic>=2.5.0
+pyyaml>=6.0.1
+
+# ── Audio I/O & conversion ────────────────────────────────────────────────────
+# ffmpeg must be installed separately on the OS (see README)
+pydub>=0.25.1
+soundfile>=0.12.1
+
+# ── Transcription ─────────────────────────────────────────────────────────────
+# faster-whisper uses CTranslate2 — efficient CPU inference, no GPU required
+faster-whisper>=1.0.0
+
+# ── PyTorch (CPU build) ───────────────────────────────────────────────────────
+# faster-whisper's VAD filter uses Silero VAD which requires torch
+# Install the CPU-only wheels to keep the download small
+torch>=2.2.0
+torchaudio>=2.2.0
+
+# ── NLP / Note generation (extractive fallback, no model download required) ───
+# sumy: extractive summarisation (LexRank / LSA)
+sumy>=0.11.0
+# yake: unsupervised keyword extraction — fully statistical, no model needed
+yake>=0.4.8
+# nltk punkt tokenizer used by sumy
+nltk>=3.8.1
+
+# ── Optional: transformer-based local summarisation ──────────────────────────
+# Only needed if you configure note_generation.llm_model_path in config.yaml
+# Uncomment the line below if you plan to use a local HuggingFace model:
+# transformers>=4.40.0
